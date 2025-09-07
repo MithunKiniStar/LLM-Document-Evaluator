@@ -1,0 +1,58 @@
+# Azure OpenAI Configuration (Production Recommended)
+# Copy this file and update with your actual credentials
+
+llm:
+  # Provider configuration
+  provider: "azure"
+  
+  # Azure OpenAI credentials (REQUIRED)
+  azure_endpoint: "https://your-resource.openai.azure.com/"
+  azure_api_key: "your-azure-openai-api-key-here"
+  azure_api_version: "2024-02-15-preview"
+  azure_deployment_name: "gpt-4"  # Your deployment name in Azure
+  
+  # Model configuration
+  model: "gpt-4"  # Model type (for reference, actual model determined by deployment)
+  temperature: 0.1  # Low temperature for consistent evaluation
+  max_tokens: 1500  # Sufficient for detailed evaluation responses
+  
+  # Performance configuration
+  max_workers: 3  # Parallel LLM evaluation workers
+  rate_limit_delay: 1.5  # Seconds between API calls
+  timeout: 60  # Request timeout in seconds
+  max_retries: 3  # Retry attempts on failure
+
+# Evaluation criteria weights (must sum to 1.0)
+evaluation:
+  # Tutorial evaluation weights
+  completeness_weight: 0.25  # Content completeness
+  structure_weight: 0.25     # Document structure
+  coverage_weight: 0.25      # Service/concept coverage
+  semantic_weight: 0.25      # LLM semantic evaluation
+  
+  # Quality thresholds
+  min_words_per_document: 500
+  min_sections_per_document: 3
+  min_code_examples_ratio: 0.3
+  
+  # Semantic evaluation weights (must sum to 1.0)
+  faithfulness_weight: 0.4   # Accuracy to implementation
+  accuracy_weight: 0.3       # Technical correctness
+  clarity_weight: 0.3        # Documentation clarity
+
+# Report configuration
+reporting:
+  include_detailed_issues: true
+  include_code_snippets: true
+  include_recommendations: true
+  max_issues_per_file: 10
+  html_theme: "default"
+  include_charts: true
+
+# Parsing configuration
+parsing:
+  skip_test_files: true
+  skip_generated_files: true
+  max_file_size_mb: 10.0
+  supported_doc_extensions: ['.md', '.markdown', '.html', '.rst', '.txt']
+  min_word_count_threshold: 50

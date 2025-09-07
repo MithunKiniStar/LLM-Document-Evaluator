@@ -1,0 +1,2 @@
+[console_scripts]
+doc-evaluator = llm_doc_evaluator.cli:main
